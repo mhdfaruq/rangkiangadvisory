@@ -443,7 +443,7 @@
     padding:34px 30px;
   }
   .stat-card-wide .stat-label{ color:rgba(243,238,225,0.55); }
-  .sector-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:0; }
+  .sector-tags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .sector-tag{
     font-family:'IBM Plex Mono', monospace;
     font-size:12.5px;
@@ -460,7 +460,7 @@
   }
   .sector-toggle-row{
     display:flex;
-    align-items:flex-end;
+    align-items:center;
     justify-content:space-between;
     flex-wrap:wrap;
     gap:14px;
@@ -487,7 +487,7 @@
   }
   .sector-toggle-btn.active{ background:var(--gold); color:var(--ink); }
   .sector-toggle-btn:hover:not(.active){ color:var(--paper); }
-  .sector-panel{ margin-top:14px; }
+  .sector-panel{ margin-top:20px; }
   .sector-cta{
     margin-top:22px;
     display:inline-flex;
@@ -632,7 +632,7 @@
       <a onclick="goTo(&#39;filosofi&#39;)" style="cursor:pointer;" class="nav-link">Filosofi</a>
       <a onclick="goTo(&#39;siapa-kami&#39;)" style="cursor:pointer;" class="nav-link">Siapa Kami</a>
       <a onclick="goTo(&#39;proyek&#39;)" style="cursor:pointer;" class="nav-link">Proyek</a>
-      <a onclick="goTo(&#39;mitra&#39;)" style="cursor:pointer;" class="nav-link">Kerjasama</a>
+      <a onclick="goTo(&#39;mitra&#39;)" style="cursor:pointer;" class="nav-link">Mitra</a>
       <div class="lang-toggle">
         <button class="lang-btn active" data-lang="id" onclick="setLang('id')" aria-label="Bahasa Indonesia">ID</button>
         <button class="lang-btn" data-lang="en" onclick="setLang('en')" aria-label="English">EN</button>
@@ -829,52 +829,45 @@
       <div class="stat-grid reveal">
         <div class="stat-card">
           <p class="stat-label">Nilai Portofolio</p>
-          <p class="stat-value stat-panel" data-panel="running">Rp 0</p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden>Rp 1.320.000.000</p>
-          <p class="stat-desc stat-panel" data-panel="running">Total nilai proyek yang sedang dikelola maupun ditanamkan modal.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Total nilai proyek yang akan dikelola maupun ditanamkan modal.</p>
+          <p class="stat-value">Rp <span class="stat-fill">[isi nilai]</span></p>
+          <p class="stat-desc">Total nilai proyek yang sedang dikelola maupun ditanamkan modal.</p>
         </div>
         <div class="stat-card">
           <p class="stat-label">Jumlah Proyek</p>
-          <p class="stat-value stat-panel" data-panel="running"><span>0</span><span class="stat-unit">proyek</span></p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden><span>3</span><span class="stat-unit">proyek</span></p>
-          <p class="stat-desc stat-panel" data-panel="running">Usaha aktif dalam portofolio kami saat ini.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Jumlah usaha dalam portofolio yang akan datang.</p>
+          <p class="stat-value"><span class="stat-fill">[isi jumlah]</span><span class="stat-unit">proyek</span></p>
+          <p class="stat-desc">Usaha aktif dalam portofolio kami saat ini.</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label stat-panel" data-panel="running">Return Tahunan</p>
-          <p class="stat-label stat-panel" data-panel="upcoming" hidden>Return Bulanan</p>
-          <p class="stat-value stat-panel" data-panel="running"><span>0%</span><span class="stat-unit">/ tahun</span></p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden><span>4.33%</span><span class="stat-unit">/ bulan</span></p>
-          <p class="stat-desc stat-panel" data-panel="running">Estimasi return rata-rata portofolio secara tahunan.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Estimasi rata-rata keseluruhan portofolio dalam bulan.</p>
+          <p class="stat-label">Return Tahunan</p>
+          <p class="stat-value"><span class="stat-fill">[isi %]</span><span class="stat-unit">/ tahun</span></p>
+          <p class="stat-desc">Estimasi return rata-rata portofolio secara tahunan.</p>
         </div>
         <div class="stat-card stat-card-wide">
           <div class="sector-toggle-row">
             <p class="stat-label">Bidang Bergerak</p>
             <div class="sector-toggle">
-              <button type="button" class="sector-toggle-btn active" data-view="running" onclick="setProjectView(this,'running')">Sedang Berjalan</button>
-              <button type="button" class="sector-toggle-btn" data-view="upcoming" onclick="setProjectView(this,'upcoming')">Akan Datang</button>
+              <button type="button" class="sector-toggle-btn active" onclick="setProjectView(this,'running')">Sedang Berjalan</button>
+              <button type="button" class="sector-toggle-btn" onclick="setProjectView(this,'upcoming')">Akan Datang</button>
             </div>
           </div>
 
-          <div class="sector-panel stat-panel" data-panel="running">
+          <div class="sector-panel" data-panel="running">
             <div class="sector-tags">
               <span class="sector-tag active">F&amp;B</span>
               <span class="sector-tag active">Coworking Space</span>
               <span class="sector-tag active">Hospitality & Event</span>
-              <span class="sector-tag active">Education</span>
             </div>
           </div>
 
-          <div class="sector-panel stat-panel" data-panel="upcoming" hidden>
+          <div class="sector-panel" data-panel="upcoming" hidden>
             <div class="sector-tags">
-              <span class="sector-tag active">Hospitality</span>
+              <span class="sector-tag active">Properti & Residensial</span>
             </div>
             <button type="button" class="sector-cta" onclick="interestedJoin('id')">Tertarik Join →</button>
           </div>
         </div>
       </div>
+      <p class="cta-note" style="color:var(--ink-soft); margin-top:18px;">Nilai portofolio, jumlah proyek, dan return di atas masih placeholder — kirimkan angka riilnya agar langsung kami perbarui.</p>
     </div>
   </section>
 
@@ -966,7 +959,7 @@
         <a onclick="goTo(&#39;filosofi&#39;)" style="cursor:pointer;">Filosofi</a>
         <a onclick="goTo(&#39;siapa-kami&#39;)" style="cursor:pointer;">Siapa Kami</a>
         <a onclick="goTo(&#39;proyek&#39;)" style="cursor:pointer;">Proyek</a>
-        <a onclick="goTo(&#39;mitra&#39;)" style="cursor:pointer;">Kerjasama</a>
+        <a onclick="goTo(&#39;mitra&#39;)" style="cursor:pointer;">Mitra</a>
         <a onclick="goTo(&#39;kontak&#39;)" style="cursor:pointer;">Kontak</a>
       </nav>
     </div>
@@ -1195,52 +1188,45 @@
       <div class="stat-grid reveal">
         <div class="stat-card">
           <p class="stat-label">Portfolio Value</p>
-          <p class="stat-value stat-panel" data-panel="running">Rp 0</p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden>Rp 1.320.000.000</p>
-          <p class="stat-desc stat-panel" data-panel="running">Total value of projects currently managed or invested in.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Total value of projects that will be managed or invested in.</p>
+          <p class="stat-value">Rp <span class="stat-fill">[add value]</span></p>
+          <p class="stat-desc">Total value of projects currently managed or invested in.</p>
         </div>
         <div class="stat-card">
           <p class="stat-label">Number of Projects</p>
-          <p class="stat-value stat-panel" data-panel="running"><span>0</span><span class="stat-unit">projects</span></p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden><span>3</span><span class="stat-unit">projects</span></p>
-          <p class="stat-desc stat-panel" data-panel="running">Active ventures in our portfolio today.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Number of ventures in our upcoming portfolio.</p>
+          <p class="stat-value"><span class="stat-fill">[add count]</span><span class="stat-unit">projects</span></p>
+          <p class="stat-desc">Active ventures in our portfolio today.</p>
         </div>
         <div class="stat-card">
-          <p class="stat-label stat-panel" data-panel="running">Annual Return</p>
-          <p class="stat-label stat-panel" data-panel="upcoming" hidden>Monthly Return</p>
-          <p class="stat-value stat-panel" data-panel="running"><span>0%</span><span class="stat-unit">/ year</span></p>
-          <p class="stat-value stat-panel" data-panel="upcoming" hidden><span>4.33%</span><span class="stat-unit">/ month</span></p>
-          <p class="stat-desc stat-panel" data-panel="running">Estimated average return across the portfolio, annualized.</p>
-          <p class="stat-desc stat-panel" data-panel="upcoming" hidden>Estimated average return across the entire portfolio, per month.</p>
+          <p class="stat-label">Annual Return</p>
+          <p class="stat-value"><span class="stat-fill">[add %]</span><span class="stat-unit">/ year</span></p>
+          <p class="stat-desc">Estimated average return across the portfolio, annualized.</p>
         </div>
         <div class="stat-card stat-card-wide">
           <div class="sector-toggle-row">
             <p class="stat-label">Fields We Work In</p>
             <div class="sector-toggle">
-              <button type="button" class="sector-toggle-btn active" data-view="running" onclick="setProjectView(this,'running')">Currently Running</button>
-              <button type="button" class="sector-toggle-btn" data-view="upcoming" onclick="setProjectView(this,'upcoming')">Coming Soon</button>
+              <button type="button" class="sector-toggle-btn active" onclick="setProjectView(this,'running')">Currently Running</button>
+              <button type="button" class="sector-toggle-btn" onclick="setProjectView(this,'upcoming')">Coming Soon</button>
             </div>
           </div>
 
-          <div class="sector-panel stat-panel" data-panel="running">
+          <div class="sector-panel" data-panel="running">
             <div class="sector-tags">
               <span class="sector-tag active">F&amp;B</span>
               <span class="sector-tag active">Coworking Space</span>
               <span class="sector-tag active">Hospitality & Event</span>
-              <span class="sector-tag active">Education</span>
             </div>
           </div>
 
-          <div class="sector-panel stat-panel" data-panel="upcoming" hidden>
+          <div class="sector-panel" data-panel="upcoming" hidden>
             <div class="sector-tags">
-              <span class="sector-tag active">Hospitality</span>
+              <span class="sector-tag active">Property & Residential</span>
             </div>
             <button type="button" class="sector-cta" onclick="interestedJoin('en')">Interested to Join →</button>
           </div>
         </div>
       </div>
+      <p class="cta-note" style="color:var(--ink-soft); margin-top:18px;">Portfolio value, project count, and return above are placeholders — send us the real figures and we'll update them right away.</p>
     </div>
   </section>
 
@@ -1354,11 +1340,11 @@
   }
 
   function setProjectView(btn, view){
-    var grid = btn.closest('.stat-grid');
-    grid.querySelectorAll('.sector-toggle-btn').forEach(function(b){
-      b.classList.toggle('active', b.dataset.view === view);
+    var card = btn.closest('.stat-card-wide');
+    card.querySelectorAll('.sector-toggle-btn').forEach(function(b){
+      b.classList.toggle('active', b === btn);
     });
-    grid.querySelectorAll('.stat-panel').forEach(function(p){
+    card.querySelectorAll('.sector-panel').forEach(function(p){
       p.hidden = (p.dataset.panel !== view);
     });
   }
